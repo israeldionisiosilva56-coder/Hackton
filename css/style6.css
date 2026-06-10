@@ -2,23 +2,23 @@
    IMPORTS
 ========================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600&display=swap");
 
 /* =========================
    VARIÁVEIS
 ========================= */
 
 :root {
-    --cyan: #00f0ff;
-    --cyan-dim: rgba(0, 240, 255, 0.55);
-    --cyan-glow: rgba(0, 240, 255, 0.25);
-    --blue-deep: #020c1b;
-    --blue-panel: rgba(2, 12, 28, 0.80);
-    --text-body: rgba(190, 220, 235, 0.88);
-    --text-muted: rgba(120, 170, 190, 0.55);
-    --border: rgba(0, 240, 255, 0.18);
-    --border-hot: rgba(0, 240, 255, 0.6);
-    --green: #00ff9d;
+  --cyan: #00f0ff;
+  --cyan-dim: rgba(0, 240, 255, 0.55);
+  --cyan-glow: rgba(0, 240, 255, 0.25);
+  --blue-deep: #020c1b;
+  --blue-panel: rgba(2, 12, 28, 0.8);
+  --text-body: rgba(190, 220, 235, 0.88);
+  --text-muted: rgba(120, 170, 190, 0.55);
+  --border: rgba(0, 240, 255, 0.18);
+  --border-hot: rgba(0, 240, 255, 0.6);
+  --green: #00ff9d;
 }
 
 /* =========================
@@ -28,9 +28,9 @@
 *,
 *::before,
 *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 /* =========================
@@ -38,15 +38,15 @@
 ========================= */
 
 body {
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    background: var(--blue-deep);
-    font-family: 'Rajdhani', sans-serif;
-    cursor: crosshair;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--blue-deep);
+  font-family: "Rajdhani", sans-serif;
+  cursor: crosshair;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* =========================
@@ -54,72 +54,76 @@ body {
 ========================= */
 
 .scan-entrada {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    background: var(--blue-deep);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--blue-deep);
 }
 
 /* Linha que sobe */
 .scan-entrada::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: 3px;
-    background: linear-gradient(90deg,
-            transparent 0%,
-            rgba(0, 240, 255, 0.4) 20%,
-            var(--cyan) 50%,
-            rgba(0, 240, 255, 0.4) 80%,
-            transparent 100%);
-    box-shadow: 0 0 18px rgba(0, 240, 255, 0.9), 0 0 40px rgba(0, 240, 255, 0.4);
-    animation: scanLinhaSobe 1s ease forwards;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.4) 20%,
+    var(--cyan) 50%,
+    rgba(0, 240, 255, 0.4) 80%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 18px rgba(0, 240, 255, 0.9),
+    0 0 40px rgba(0, 240, 255, 0.4);
+  animation: scanLinhaSobe 1s ease forwards;
 }
 
 /* Fundo azul que segue a linha subindo (revela o conteúdo) */
 .scan-entrada::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: 0;
-    background: var(--blue-deep);
-    animation: scanFillSobe 1s ease forwards;
-    transform-origin: bottom;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  background: var(--blue-deep);
+  animation: scanFillSobe 1s ease forwards;
+  transform-origin: bottom;
 }
 
 @keyframes scanLinhaSobe {
-    0% {
-        bottom: 0;
-        opacity: 0;
-    }
+  0% {
+    bottom: 0;
+    opacity: 0;
+  }
 
-    5% {
-        opacity: 1;
-    }
+  5% {
+    opacity: 1;
+  }
 
-    95% {
-        opacity: 1;
-    }
+  95% {
+    opacity: 1;
+  }
 
-    100% {
-        bottom: 100%;
-        opacity: 0;
-    }
+  100% {
+    bottom: 100%;
+    opacity: 0;
+  }
 }
 
 @keyframes scanFillSobe {
-    0% {
-        clip-path: inset(0 0 0 0);
-    }
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
 
-    100% {
-        clip-path: inset(100% 0 0 0);
-    }
+  100% {
+    clip-path: inset(100% 0 0 0);
+  }
 }
 
 /* =========================
@@ -127,57 +131,69 @@ body {
 ========================= */
 
 .grid {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background-image:
-        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
-    background-size: 52px 52px;
-    animation: gridPulse 8s ease-in-out infinite;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  animation: gridPulse 8s ease-in-out infinite;
 }
 
 @keyframes gridPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
 
-    0%,
-    100% {
-        opacity: .6
-    }
-
-    50% {
-        opacity: 1
-    }
+  50% {
+    opacity: 1;
+  }
 }
 
 .grid::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--cyan-glow) 30%, var(--cyan) 50%, var(--cyan-glow) 70%, transparent);
-    animation: scanLine 6s linear infinite;
-    opacity: .3;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan-glow) 30%,
+    var(--cyan) 50%,
+    var(--cyan-glow) 70%,
+    transparent
+  );
+  animation: scanLine 6s linear infinite;
+  opacity: 0.3;
 }
 
 @keyframes scanLine {
-    0% {
-        top: -2px
-    }
+  0% {
+    top: -2px;
+  }
 
-    100% {
-        top: 100%
-    }
+  100% {
+    top: 100%;
+  }
 }
 
 /* SCANLINES */
 body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.012) 2px, rgba(0, 240, 255, 0.012) 4px);
-    pointer-events: none;
-    z-index: 1;
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 240, 255, 0.012) 2px,
+    rgba(0, 240, 255, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* =========================
@@ -185,35 +201,55 @@ body::after {
 ========================= */
 
 .particulas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .particulas::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 15% 25%, rgba(0, 240, 255, 0.9) 1px, transparent 1px),
-        radial-gradient(circle at 85% 15%, rgba(0, 240, 255, 0.7) 1px, transparent 1px),
-        radial-gradient(circle at 70% 75%, rgba(0, 240, 255, 0.8) 1px, transparent 1px),
-        radial-gradient(circle at 35% 85%, rgba(0, 240, 255, 0.6) 1px, transparent 1px),
-        radial-gradient(circle at 90% 50%, rgba(0, 240, 255, 0.7) 1px, transparent 1px);
-    animation: floatP 12s ease-in-out infinite alternate;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(0, 240, 255, 0.9) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(0, 240, 255, 0.7) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 70% 75%,
+      rgba(0, 240, 255, 0.8) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 35% 85%,
+      rgba(0, 240, 255, 0.6) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 90% 50%,
+      rgba(0, 240, 255, 0.7) 1px,
+      transparent 1px
+    );
+  animation: floatP 12s ease-in-out infinite alternate;
 }
 
 @keyframes floatP {
-    0% {
-        transform: translateY(0);
-        opacity: .5
-    }
+  0% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
 
-    100% {
-        transform: translateY(-18px);
-        opacity: 1
-    }
+  100% {
+    transform: translateY(-18px);
+    opacity: 1;
+  }
 }
 
 /* =========================
@@ -221,39 +257,39 @@ body::after {
 ========================= */
 
 .corner {
-    position: fixed;
-    width: 72px;
-    height: 72px;
-    z-index: 2;
-    pointer-events: none;
+  position: fixed;
+  width: 72px;
+  height: 72px;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .corner--tl {
-    top: 20px;
-    left: 20px;
-    border-top: 1px solid var(--border-hot);
-    border-left: 1px solid var(--border-hot);
+  top: 20px;
+  left: 20px;
+  border-top: 1px solid var(--border-hot);
+  border-left: 1px solid var(--border-hot);
 }
 
 .corner--tr {
-    top: 20px;
-    right: 20px;
-    border-top: 1px solid var(--border-hot);
-    border-right: 1px solid var(--border-hot);
+  top: 20px;
+  right: 20px;
+  border-top: 1px solid var(--border-hot);
+  border-right: 1px solid var(--border-hot);
 }
 
 .corner--bl {
-    bottom: 20px;
-    left: 20px;
-    border-bottom: 1px solid var(--border-hot);
-    border-left: 1px solid var(--border-hot);
+  bottom: 20px;
+  left: 20px;
+  border-bottom: 1px solid var(--border-hot);
+  border-left: 1px solid var(--border-hot);
 }
 
 .corner--br {
-    bottom: 20px;
-    right: 20px;
-    border-bottom: 1px solid var(--border-hot);
-    border-right: 1px solid var(--border-hot);
+  bottom: 20px;
+  right: 20px;
+  border-bottom: 1px solid var(--border-hot);
+  border-right: 1px solid var(--border-hot);
 }
 
 /* =========================
@@ -261,21 +297,21 @@ body::after {
 ========================= */
 
 .container {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0;
-    opacity: 0;
-    animation: fadeIn 0.6s ease 1.1s forwards;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 1.1s forwards;
 }
 
 @keyframes fadeIn {
-    to {
-        opacity: 1;
-    }
+  to {
+    opacity: 1;
+  }
 }
 
 /* =========================
@@ -283,80 +319,78 @@ body::after {
 ========================= */
 
 .check-wrap {
-    position: relative;
-    width: 120px;
-    height: 120px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 28px;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
 }
 
 .check-ring {
-    position: absolute;
-    inset: 0;
-    animation: spinRing 12s linear infinite;
+  position: absolute;
+  inset: 0;
+  animation: spinRing 12s linear infinite;
 }
 
 @keyframes spinRing {
-    to {
-        transform: rotate(360deg);
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .check-progress {
-    animation: drawCircle 1.2s ease 1.2s forwards;
+  animation: drawCircle 1.2s ease 1.2s forwards;
 }
 
 @keyframes drawCircle {
-    to {
-        stroke-dashoffset: 0;
-    }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .check-inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 60px;
-    border: 1px solid rgba(0, 240, 255, 0.3);
-    border-radius: 50%;
-    background: rgba(0, 240, 255, 0.05);
-    animation: pulseRing 3s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.05);
+  animation: pulseRing 3s ease-in-out infinite;
 }
 
 @keyframes pulseRing {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+  }
 
-    0%,
-    100% {
-        box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
-    }
-
-    50% {
-        box-shadow: 0 0 28px rgba(0, 240, 255, 0.5);
-    }
+  50% {
+    box-shadow: 0 0 28px rgba(0, 240, 255, 0.5);
+  }
 }
 
 .check-glyph {
-    font-size: 1.5rem;
-    color: var(--cyan);
-    text-shadow: 0 0 14px var(--cyan);
-    animation: glyphPulse 2s ease-in-out infinite;
+  font-size: 1.5rem;
+  color: var(--cyan);
+  text-shadow: 0 0 14px var(--cyan);
+  animation: glyphPulse 2s ease-in-out infinite;
 }
 
 @keyframes glyphPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 0.6;
-        transform: scale(0.9);
-    }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
 }
 
 /* =========================
@@ -364,24 +398,24 @@ body::after {
 ========================= */
 
 .tag {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.58rem;
-    color: var(--text-muted);
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .tag::before,
 .tag::after {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--cyan-dim);
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--cyan-dim);
 }
 
 /* =========================
@@ -389,31 +423,32 @@ body::after {
 ========================= */
 
 .titulo {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 3.2rem;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 12px;
-    text-transform: uppercase;
-    text-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
-    margin-bottom: 6px;
-    animation: titleGlow 4s ease-in-out infinite;
+  font-family: "Orbitron", sans-serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 12px;
+  text-transform: uppercase;
+  text-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
+  margin-bottom: 6px;
+  animation: titleGlow 4s ease-in-out infinite;
 }
 
 @keyframes titleGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+  }
 
-    0%,
-    100% {
-        text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
-    }
-
-    50% {
-        text-shadow: 0 0 50px rgba(0, 240, 255, 0.5), 0 0 100px rgba(0, 240, 255, 0.15);
-    }
+  50% {
+    text-shadow:
+      0 0 50px rgba(0, 240, 255, 0.5),
+      0 0 100px rgba(0, 240, 255, 0.15);
+  }
 }
 
 .titulo .accent {
-    color: var(--cyan);
+  color: var(--cyan);
 }
 
 /* =========================
@@ -421,10 +456,10 @@ body::after {
 ========================= */
 
 .linha {
-    width: 60px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-    margin: 16px auto 24px;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  margin: 16px auto 24px;
 }
 
 /* =========================
@@ -432,23 +467,23 @@ body::after {
 ========================= */
 
 .mensagem {
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 1.1rem;
-    color: var(--text-body);
-    line-height: 1.8;
-    letter-spacing: 0.5px;
-    margin-bottom: 6px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-body);
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
 }
 
 .mensagem--sub {
-    font-size: 1rem;
-    color: var(--text-muted);
-    margin-bottom: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
 }
 
 .mensagem--sub strong {
-    color: rgba(190, 220, 235, 0.75);
-    font-weight: 500;
+  color: rgba(190, 220, 235, 0.75);
+  font-weight: 500;
 }
 
 /* =========================
@@ -456,27 +491,27 @@ body::after {
 ========================= */
 
 .separator {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 28px 0 24px;
-    opacity: 0.3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 24px;
+  opacity: 0.3;
 }
 
 .separator::before,
 .separator::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--cyan);
-    width: 80px;
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--cyan);
+  width: 80px;
 }
 
 .sep-dot {
-    width: 4px;
-    height: 4px;
-    border: 1px solid var(--cyan);
-    transform: rotate(45deg);
+  width: 4px;
+  height: 4px;
+  border: 1px solid var(--cyan);
+  transform: rotate(45deg);
 }
 
 /* =========================
@@ -484,58 +519,57 @@ body::after {
 ========================= */
 
 .status-nodes {
-    display: flex;
-    align-items: center;
-    gap: 28px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
 .node {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.58rem;
-    color: var(--text-muted);
-    letter-spacing: 2px;
-    text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .node-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    animation: nodePulse 2s ease-in-out infinite;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  animation: nodePulse 2s ease-in-out infinite;
 }
 
 .node-dot.ok {
-    background: var(--green);
-    box-shadow: 0 0 6px var(--green);
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
 }
 
 .node-dot:nth-child(1) {
-    animation-delay: 0s;
+  animation-delay: 0s;
 }
 
 .node-dot:nth-child(2) {
-    animation-delay: 0.5s;
+  animation-delay: 0.5s;
 }
 
 .node-dot:nth-child(3) {
-    animation-delay: 1s;
+  animation-delay: 1s;
 }
 
 @keyframes nodePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 0.4;
-        transform: scale(0.7);
-    }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
 }
 
 /* =========================
@@ -543,77 +577,86 @@ body::after {
 ========================= */
 
 .voltar-wrap {
-    position: fixed;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    opacity: 0;
-    animation: fadeIn 0.6s ease 1.4s forwards;
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 1.4s forwards;
 }
 
 #btnVoltar {
-    position: relative;
-    padding: 13px 48px;
-    background: transparent;
-    border: 1px solid var(--cyan-dim);
-    color: var(--cyan);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    cursor: crosshair;
-    overflow: hidden;
-    border-radius: 2px;
-    transition: border-color .25s, box-shadow .25s, color .25s, background .25s;
+  position: relative;
+  padding: 13px 48px;
+  background: transparent;
+  border: 1px solid var(--cyan-dim);
+  color: var(--cyan);
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  cursor: crosshair;
+  overflow: hidden;
+  border-radius: 2px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    color 0.25s,
+    background 0.25s;
 }
 
 #btnVoltar::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: -1px;
-    width: 10px;
-    height: 10px;
-    border-top: 2px solid var(--cyan);
-    border-left: 2px solid var(--cyan);
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--cyan);
+  border-left: 2px solid var(--cyan);
 }
 
 #btnVoltar::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 10px;
-    height: 10px;
-    border-bottom: 2px solid var(--cyan);
-    border-right: 2px solid var(--cyan);
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--cyan);
+  border-right: 2px solid var(--cyan);
 }
 
 .btn-scan {
-    position: absolute;
-    left: -100%;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, .09), transparent);
-    pointer-events: none;
-    transition: left 0s;
+  position: absolute;
+  left: -100%;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 240, 255, 0.09),
+    transparent
+  );
+  pointer-events: none;
+  transition: left 0s;
 }
 
 #btnVoltar:hover .btn-scan {
-    left: 100%;
-    transition: left .5s ease;
+  left: 100%;
+  transition: left 0.5s ease;
 }
 
 #btnVoltar:hover {
-    background: rgba(0, 240, 255, .06);
-    border-color: var(--cyan);
-    color: #fff;
-    box-shadow: 0 0 22px rgba(0, 240, 255, .2);
+  background: rgba(0, 240, 255, 0.06);
+  border-color: var(--cyan);
+  color: #fff;
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.2);
 }
 
 #btnVoltar:active {
-    transform: translateX(-50%) scale(.98);
+  transform: translateX(-50%) scale(0.98);
 }
